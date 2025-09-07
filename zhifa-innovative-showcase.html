@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>只发 - 企业AI智能通信生态系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Global Background */
+        .global-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%),
+                linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+            z-index: -2;
+        }
+
+        /* Animated Grid Background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100px 100px;
+            animation: gridMove 20s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        @keyframes gridMove {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-50px, -50px); }
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            backdrop-filter: blur(20px);
+            background: rgba(0, 0, 0, 0.3);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #fff, #7877c6, #ff77c6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(120, 119, 198, 0.5));
+        }
+
+        /* Hero Section - Full Screen */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 6rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #fff, #7877c6, #ff77c6, #78dbff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: heroGlow 4s ease-in-out infinite alternate;
+            text-shadow: 0 0 50px rgba(120, 119, 198, 0.5);
+        }
+
+        @keyframes heroGlow {
+            0% { filter: drop-shadow(0 0 20px rgba(120, 119, 198, 0.3)); }
+            100% { filter: drop-shadow(0 0 60px rgba(255, 119, 198, 0.6)); }
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            opacity: 0.7;
+            max-width: 800px;
+            line-height: 1.6;
+            margin-bottom: 50px;
+        }
+
+        .hero-cta {
+            padding: 20px 50px;
+            font-size: 1.3rem;
+            background: linear-gradient(45deg, rgba(120, 119, 198, 0.8), rgba(255, 119, 198, 0.8));
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(20px);
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(120, 119, 198, 0.4);
+        }
+
+        /* Problem Analysis Section */
+        .problems-section {
+            min-height: 100vh;
+            padding: 100px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-size: 4rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 80px;
+            background: linear-gradient(45deg, #fff, #7877c6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .problems-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .problem-item {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            padding: 40px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .problem-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .problem-visual {
+            flex: 1;
+            height: 300px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .problem-content {
+            flex: 1;
+        }
+
+        .problem-number {
+            font-size: 1.2rem;
+            color: #7877c6;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .problem-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #fff, #ff77c6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .problem-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            opacity: 0.8;
+            margin-bottom: 30px;
+        }
+
+        .solution-preview {
+            font-size: 1rem;
+            color: #78dbff;
+            font-weight: 500;
+        }
+
+        /* Solution Architecture Section */
+        .architecture-section {
+            min-height: 100vh;
+            padding: 100px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .architecture-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .ai-brain-center {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 80px;
+            position: relative;
+            background: radial-gradient(circle, rgba(120, 119, 198, 0.3) 0%, rgba(255, 119, 198, 0.2) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: brainPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes brainPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 50px rgba(120, 119, 198, 0.3);
+            }
+            50% { 
+                transform: scale(1.05);
+                box-shadow: 0 0 100px rgba(255, 119, 198, 0.5);
+            }
+        }
+
+        .brain-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .solution-branches {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 60px;
+            position: relative;
+        }
+
+        .branch-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .branch-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            background: linear-gradient(45deg, #7877c6, #ff77c6);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            animation: iconFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .branch-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .branch-description {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            line-height: 1.5;
+        }
+
+        /* Detail Solutions Section */
+        .solutions-section {
+            padding: 100px 50px;
+        }
+
+        .solution-detail {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            margin-bottom: 100px;
+            gap: 100px;
+            max-width: 1600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .solution-detail:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .solution-info {
+            flex: 1;
+        }
+
+        .solution-visual-large {
+            flex: 1;
+            height: 600px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 30px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .solution-number {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #7877c6, #ff77c6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0.3;
+            margin-bottom: 20px;
+        }
+
+        .solution-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #fff, #7877c6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .solution-problem {
+            font-size: 1.3rem;
+            color: #ff6b6b;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .solution-approach {
+            font-size: 1.2rem;
+            color: #78dbff;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .solution-details {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+
+        /* AI Consortium Section */
+        .consortium-section {
+            min-height: 100vh;
+            padding: 100px 50px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .consortium-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            margin-bottom: 60px;
+        }
+
+        .discipline-node {
+            aspect-ratio: 1;
+            background: linear-gradient(45deg, rgba(120, 119, 198, 0.3), rgba(255, 119, 198, 0.3));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            animation: nodeGlow 6s ease-in-out infinite;
+        }
+
+        @keyframes nodeGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(120, 119, 198, 0.2); }
+            50% { box-shadow: 0 0 40px rgba(255, 119, 198, 0.4); }
+        }
+
+        .discipline-node:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 50px rgba(120, 119, 198, 0.5);
+        }
+
+        .consortium-flow {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .flow-arrow {
+            font-size: 2rem;
+            margin: 20px 0;
+            animation: arrowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes arrowPulse {
+            0%, 100% { opacity: 0.5; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-5px); }
+        }
+
+        .chief-advisor {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+            background: linear-gradient(45deg, #7877c6, #ff77c6, #78dbff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            animation: chiefGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes chiefGlow {
+            0%, 100% { box-shadow: 0 0 50px rgba(120, 119, 198, 0.5); }
+            50% { box-shadow: 0 0 100px rgba(255, 119, 198, 0.8); }
+        }
+
+        /* Results Visualization */
+        .results-section {
+            min-height: 100vh;
+            padding: 100px 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .results-container {
+            text-align: center;
+            max-width: 1200px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 80px;
+            margin-bottom: 80px;
+        }
+
+        .result-metric {
+            position: relative;
+        }
+
+        .metric-circle {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 30px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #7877c6, #ff77c6, #78dbff, #7877c6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: rotate360 10s linear infinite;
+        }
+
+        @keyframes rotate360 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .metric-inner {
+            width: 160px;
+            height: 160px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .metric-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #fff, #7877c6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .metric-unit {
+            font-size: 1rem;
+            opacity: 0.7;
+        }
+
+        .metric-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 100px 50px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .footer-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, #fff, #7877c6, #ff77c6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-description {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            opacity: 0.8;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+
+        .contact-cta {
+            padding: 25px 60px;
+            font-size: 1.3rem;
+            background: linear-gradient(45deg, #7877c6, #ff77c6);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .contact-cta:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(120, 119, 198, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 4rem; }
+            .section-title { font-size: 2.5rem; }
+            .problem-item { 
+                flex-direction: column !important;
+                gap: 40px;
+            }
+            .solution-detail { 
+                flex-direction: column !important;
+                gap: 50px;
+            }
+            .consortium-grid { grid-template-columns: repeat(3, 1fr); }
+            .results-grid { grid-template-columns: repeat(2, 1fr); }
+            .solution-branches { grid-template-columns: 1fr; }
+        }
+
+        /* Animation Triggers */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Connection Lines */
+        .connection-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(120, 119, 198, 0.5), transparent);
+            animation: lineFlow 3s ease-in-out infinite;
+        }
+
+        @keyframes lineFlow {
+            0% { opacity: 0; transform: scaleX(0); }
+            50% { opacity: 1; transform: scaleX(1); }
+            100% { opacity: 0; transform: scaleX(0); }
+        }
+
+        /* Enhanced Visual Elements for Problem Sections */
+        .problem-visual::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            border: 2px solid rgba(120, 119, 198, 0.3);
+            border-radius: 50%;
+            animation: ripple 3s ease-in-out infinite;
+        }
+
+        .problem-visual::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120px;
+            height: 120px;
+            border: 3px solid rgba(255, 119, 198, 0.4);
+            border-radius: 50%;
+            animation: rippleSecond 4s ease-in-out infinite 1s;
+        }
+
+        @keyframes ripple {
+            0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1.2); opacity: 0; }
+        }
+
+        @keyframes rippleSecond {
+            0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
+        }
+
+        /* Enhanced Solution Visuals */
+        .solution-visual-large {
+            position: relative;
+            overflow: visible;
+        }
+
+        .solution-visual-large::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            border: 2px solid rgba(120, 219, 255, 0.3);
+            border-radius: 35px;
+            animation: borderGlow 3s ease-in-out infinite alternate;
+        }
+
+        .solution-visual-large::after {
+            content: '';
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #7877c6, #ff77c6);
+            border-radius: 50%;
+            animation: floatSpin 4s ease-in-out infinite;
+        }
+
+        @keyframes borderGlow {
+            0% { 
+                border-color: rgba(120, 219, 255, 0.3);
+                box-shadow: 0 0 20px rgba(120, 219, 255, 0.1);
+            }
+            100% { 
+                border-color: rgba(120, 219, 255, 0.8);
+                box-shadow: 0 0 50px rgba(120, 219, 255, 0.3);
+            }
+        }
+
+        @keyframes floatSpin {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        /* Specific Visual Effects for Each Problem */
+        #visual-1 {
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(120, 119, 198, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255, 119, 198, 0.2) 0%, transparent 50%);
+        }
+
+        #visual-1::before {
+            content: '💬';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            animation: messageFlow 3s ease-in-out infinite;
+        }
+
+        @keyframes messageFlow {
+            0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(0.8); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        #visual-2::before {
+            content: '🛡️';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            animation: shieldPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes shieldPulse {
+            0%, 100% { 
+                opacity: 0.4; 
+                transform: translate(-50%, -50%) rotate(0deg);
+                filter: drop-shadow(0 0 10px rgba(255, 107, 107, 0.3));
+            }
+            50% { 
+                opacity: 1; 
+                transform: translate(-50%, -50%) rotate(5deg);
+                filter: drop-shadow(0 0 30px rgba(255, 107, 107, 0.8));
+            }
+        }
+
+        #visual-3::before {
+            content: '🚀';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            animation: rocketBoost 3s ease-in-out infinite;
+        }
+
+        @keyframes rocketBoost {
+            0% { 
+                transform: translate(-50%, -50%) rotate(-45deg) scale(0.8);
+                opacity: 0.4;
+            }
+            50% { 
+                transform: translate(-50%, -50%) rotate(0deg) scale(1.2);
+                opacity: 1;
+            }
+            100% { 
+                transform: translate(-50%, -50%) rotate(45deg) scale(0.8);
+                opacity: 0.4;
+            }
+        }
+
+        #visual-4::before {
+            content: '🧠';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            animation: brainThink 4s ease-in-out infinite;
+        }
+
+        @keyframes brainThink {
+            0%, 100% { 
+                transform: translate(-50%, -50%) scale(1);
+                filter: hue-rotate(0deg) brightness(0.8);
+            }
+            25% { 
+                transform: translate(-50%, -50%) scale(1.1);
+                filter: hue-rotate(90deg) brightness(1.2);
+            }
+            50% { 
+                transform: translate(-50%, -50%) scale(1.2);
+                filter: hue-rotate(180deg) brightness(1.5);
+            }
+            75% { 
+                transform: translate(-50%, -50%) scale(1.1);
+                filter: hue-rotate(270deg) brightness(1.2);
+            }
+        }
+
+        /* Data Flow Animation */
+        .data-flow {
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            top: 50%;
+            background: linear-gradient(90deg, 
+                transparent 0%,
+                rgba(120, 219, 255, 0.8) 25%,
+                rgba(255, 119, 198, 0.8) 50%,
+                rgba(120, 119, 198, 0.8) 75%,
+                transparent 100%
+            );
+            animation: dataStream 2s linear infinite;
+        }
+
+        @keyframes dataStream {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Network Connections */
+        .network-node {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: rgba(120, 219, 255, 0.8);
+            border-radius: 50%;
+            animation: networkPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes networkPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 0 0 10px rgba(120, 219, 255, 0.3);
+            }
+            50% { 
+                transform: scale(1.5);
+                box-shadow: 0 0 30px rgba(120, 219, 255, 0.8);
+            }
+        }
+
+        /* Enhanced Interaction Effects */
+        .problem-item:hover .problem-visual::before {
+            animation-duration: 1s;
+        }
+
+        .solution-detail:hover .solution-visual-large::after {
+            animation-duration: 2s;
+            transform: translateY(-30px) rotate(360deg) scale(1.2);
+        }
+
+        /* Particle System for Advanced Sections */
+        .particle-system {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .particle-dot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(120, 219, 255, 0.6);
+            border-radius: 50%;
+            animation: particleFloat 8s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-10vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Global Background -->
+    <div class="global-bg"></div>
+    <div class="grid-bg"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">只发</div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1 class="hero-title">只发</h1>
+        <p class="hero-subtitle">企业AI智能通信生态系统</p>
+        <p class="hero-description">
+            通过人工智囊团与双重监控体系，实现企业通信智能化、风险可控化、决策数据化的全面升级，
+            让每一次沟通都精准导向业务增长，让每一个决策都基于量化分析。
+        </p>
+        <button class="hero-cta" onclick="document.getElementById('problems').scrollIntoView()">
+            探索核心解决方案
+        </button>
+    </section>
+
+    <!-- Problems Analysis Section -->
+    <section class="problems-section" id="problems">
+        <h2 class="section-title animate-on-scroll">九大企业痛点深度分析</h2>
+        <div class="problems-flow">
+            
+            <div class="problem-item animate-on-scroll">
+                <div class="problem-visual" id="visual-1"></div>
+                <div class="problem-content">
+                    <div class="problem-number">问题 01</div>
+                    <h3 class="problem-title">信息孤岛困局</h3>
+                    <p class="problem-description">
+                        客户、合作伙伴、甲方乙方、上下游的沟通分布在跨平台的多个账号里，
+                        微信、企业微信、钉钉等平台割裂，导致操作效率极其低下，
+                        重要信息容易遗漏，沟通链条断裂。
+                    </p>
+                    <p class="solution-preview">
+                        → 多平台消息统一聚合，多个微信、企业微信在同一页面无缝衔接，批量工作处理
+                    </p>
+                </div>
+            </div>
+
+            <div class="problem-item animate-on-scroll">
+                <div class="problem-visual" id="visual-2"></div>
+                <div class="problem-content">
+                    <div class="problem-number">问题 02</div>
+                    <h3 class="problem-title">风险失控危机</h3>
+                    <p class="problem-description">
+                        企业对员工怠工虚报、隐瞒包庇、内耗内卷、排斥异已等危害企业利益的行为不可控、不知情。
+                        传统管理方式无法实时掌握员工真实工作状态，风险暴露往往为时已晚。
+                    </p>
+                    <p class="solution-preview">
+                        → AI实时监控工作手机内通讯软件，生成工作链条和日报，全面风险预警
+                    </p>
+                </div>
+            </div>
+
+            <div class="problem-item animate-on-scroll">
+                <div class="problem-visual" id="visual-3"></div>
+                <div class="problem-content">
+                    <div class="problem-number">问题 03</div>
+                    <h3 class="problem-title">人效比低下</h3>
+                    <p class="problem-description">
+                        客户、合作伙伴、甲方乙方、上下游的沟通频次数量繁多，人效比低，
+                        缺乏方法论框架，无法保证每一次沟通都驱动企业利益，
+                        大量时间浪费在低效重复沟通上。
+                    </p>
+                    <p class="solution-preview">
+                        → AI在消息聚合页面展示沟通草稿，员工仅需审核微调，以一当十提升效率
+                    </p>
+                </div>
+            </div>
+
+            <div class="problem-item animate-on-scroll">
+                <div class="problem-visual" id="visual-4"></div>
+                <div class="problem-content">
+                    <div class="problem-number">问题 04</div>
+                    <h3 class="problem-title">高负荷分析不可持续</h3>
+                    <p class="problem-description">
+                        在谈判、营销过程中对员工个体素质要求过高，需要洞察甲乙方心理、话外音、疑虑、潜在需求，
+                        构想有利沟通策略，对个体时间精力负担极高，难以规模化复制。
+                    </p>
+                    <p class="solution-preview">
+                        → 多学科AI智囊团协同分析，提供话外音分析、心理画像、策略制定
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- AI Architecture Section -->
+    <section class="architecture-section">
+        <h2 class="section-title animate-on-scroll">人工智囊团架构</h2>
+        <div class="architecture-container">
+            <div class="ai-brain-center animate-on-scroll">
+                <div class="brain-text">首席AI智囊<br>整合中枢</div>
+            </div>
+            
+            <div class="solution-branches animate-on-scroll">
+                <div class="branch-item">
+                    <div class="branch-icon">🧠</div>
+                    <h4 class="branch-title">心理学智囊群</h4>
+                    <p class="branch-description">行为、认知、动机、社会心理学协同分析</p>
+                </div>
+                <div class="branch-item">
+                    <div class="branch-icon">📊</div>
+                    <h4 class="branch-title">决策科学智囊群</h4>
+                    <p class="branch-description">博弈论、行为经济学、决策科学</p>
+                </div>
+                <div class="branch-item">
+                    <div class="branch-icon">🎯</div>
+                    <h4 class="branch-title">商业智囊群</h4>
+                    <p class="branch-description">市场营销、管理科学、组织行为学</p>
+                </div>
+                <div class="branch-item">
+                    <div class="branch-icon">💬</div>
+                    <h4 class="branch-title">传播智囊群</h4>
+                    <p class="branch-description">广告学、传播学、公关谈判学</p>
+                </div>
+                <div class="branch-item">
+                    <div class="branch-icon">🔍</div>
+                    <h4 class="branch-title">监控分析智囊</h4>
+                    <p class="branch-description">实时风险评估、行为模式识别</p>
+                </div>
+                <div class="branch-item">
+                    <div class="branch-icon">📈</div>
+                    <h4 class="branch-title">增长优化智囊</h4>
+                    <p class="branch-description">业务增长量化、转化率优化</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Solutions -->
+    <section class="solutions-section">
+        
+        <div class="solution-detail animate-on-scroll">
+            <div class="solution-info">
+                <div class="solution-number">05</div>
+                <h3 class="solution-title">公司资源流失防控</h3>
+                <p class="solution-problem">
+                    员工结党营私、贪污泄密、借公攒私藏私自重，借公司平台攒自身资源，
+                    公司难以察觉，缺乏全方面内控手段。
+                </p>
+                <p class="solution-approach">双重监控防护体系</p>
+                <p class="solution-details">
+                    通过双监控方案，一方面监控员工自身通讯软件，二方面监控工作手机，
+                    AI实时生成风险预警。工作手机通讯涉及的人脉资源归公司所有，
+                    员工自身通讯也全局掌握，双重监控最大程度规避公司资源流失。
+                </p>
+            </div>
+            <div class="solution-visual-large"></div>
+        </div>
+
+        <div class="solution-detail animate-on-scroll">
+            <div class="solution-info">
+                <div class="solution-number">06</div>
+                <h3 class="solution-title">心流工作状态驱动</h3>
+                <p class="solution-problem">
+                    传统提高员工积极性需要制度调整、利益分配、企业文化、过程管理，
+                    成本远高于可视化驱动心流工作的性价比。
+                </p>
+                <p class="solution-approach">可视化心流工作系统</p>
+                <p class="solution-details">
+                    引导员工进行心流工作状态，通过可视化过程、转化率、工作进展。
+                    让每个过程都看得见，每个过程增加多少目的达成概率都可量化，
+                    有效无成本提升工作积极性，重构利益奖赏、荣誉奖励最大化工作效率。
+                </p>
+            </div>
+            <div class="solution-visual-large"></div>
+        </div>
+
+        <div class="solution-detail animate-on-scroll">
+            <div class="solution-info">
+                <div class="solution-number">07</div>
+                <h3 class="solution-title">量化决策体系</h3>
+                <p class="solution-problem">
+                    员工恃才垄断、黑盒发展、管理拍脑袋决策、数据真空、成败难归因难量化，
+                    复制优化无门，经验难传承。传统数据收集和分析需要大量重复操作。
+                </p>
+                <p class="solution-approach">大一统智囊量化系统</p>
+                <p class="solution-details">
+                    数据埋点，用大一统智囊量化企业发展核心因果机制、核心发展公式。
+                    以公式驱动建立成败量化循环，减少对恃才垄断者的利益倾斜，
+                    实现经验的标准化传承和复制。
+                </p>
+            </div>
+            <div class="solution-visual-large"></div>
+        </div>
+
+        <div class="solution-detail animate-on-scroll">
+            <div class="solution-info">
+                <div class="solution-number">08</div>
+                <h3 class="solution-title">全局战略透视</h3>
+                <p class="solution-problem">
+                    企业发展过程中，容易忽略市场痛点、忽略多个局部隐含的重大机遇，
+                    缺乏全局视角和战略前瞻性。
+                </p>
+                <p class="solution-approach">全局业务模型分析</p>
+                <p class="solution-details">
+                    根据全局量化的企业业务模型，助力管理咨询透视行业企业，
+                    全案策划企业升级转型，识别市场机遇，制定前瞻性战略规划。
+                </p>
+            </div>
+            <div class="solution-visual-large"></div>
+        </div>
+
+        <div class="solution-detail animate-on-scroll">
+            <div class="solution-info">
+                <div class="solution-number">09</div>
+                <h3 class="solution-title">企业定制人工智库</h3>
+                <p class="solution-problem">
+                    长期发展需要持续的智力支持和知识积累，
+                    但传统咨询成本高昂且无法形成企业专属的知识体系。
+                </p>
+                <p class="solution-approach">AI驱动智库进化</p>
+                <p class="solution-details">
+                    长期AI升级企业业务运作，积累足够的行业知识库与特训的人工智囊，
+                    整合为企业专属人工智库，实现企业整体战略的AI驱动化发展，
+                    形成可持续的竞争优势。
+                </p>
+            </div>
+            <div class="solution-visual-large"></div>
+        </div>
+
+    </section>
+
+    <!-- AI Consortium Detailed View -->
+    <section class="consortium-section">
+        <h2 class="section-title animate-on-scroll">多学科AI智囊团协同机制</h2>
+        <div class="consortium-grid animate-on-scroll">
+            <div class="discipline-node">行为心理学</div>
+            <div class="discipline-node">认知心理学</div>
+            <div class="discipline-node">动机心理学</div>
+            <div class="discipline-node">社会心理学</div>
+            <div class="discipline-node">行为经济学</div>
+            <div class="discipline-node">博弈论</div>
+            <div class="discipline-node">决策科学</div>
+            <div class="discipline-node">组织行为学</div>
+            <div class="discipline-node">管理科学</div>
+            <div class="discipline-node">市场营销学</div>
+            <div class="discipline-node">广告学</div>
+            <div class="discipline-node">传播学</div>
+            <div class="discipline-node">公关谈判学</div>
+            <div class="discipline-node">数据分析</div>
+        </div>
+        
+        <div class="consortium-flow animate-on-scroll">
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">每个学科十余个大模型协同思考 → 共享记忆汇总</p>
+            <div class="flow-arrow">↓</div>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">十余个学科智囊汇总分析</p>
+            <div class="flow-arrow">↓</div>
+            <div class="chief-advisor">首席智囊<br>整合定制<br>方法论</div>
+            <div class="flow-arrow">↓</div>
+            <p style="font-size: 1.2rem; color: #78dbff;">每句话都具备导向业务产出的科学依据</p>
+        </div>
+    </section>
+
+    <!-- Results Visualization -->
+    <section class="results-section">
+        <div class="results-container">
+            <h2 class="section-title animate-on-scroll">效果量化展示</h2>
+            <div class="results-grid animate-on-scroll">
+                <div class="result-metric">
+                    <div class="metric-circle">
+                        <div class="metric-inner">
+                            <div class="metric-number">85%</div>
+                            <div class="metric-unit">提升</div>
+                        </div>
+                    </div>
+                    <div class="metric-label">沟通效率</div>
+                </div>
+                <div class="result-metric">
+                    <div class="metric-circle">
+                        <div class="metric-inner">
+                            <div class="metric-number">10X</div>
+                            <div class="metric-unit">增长</div>
+                        </div>
+                    </div>
+                    <div class="metric-label">人效比</div>
+                </div>
+                <div class="result-metric">
+                    <div class="metric-circle">
+                        <div class="metric-inner">
+                            <div class="metric-number">95%</div>
+                            <div class="metric-unit">准确率</div>
+                        </div>
+                    </div>
+                    <div class="metric-label">风险预警</div>
+                </div>
+                <div class="result-metric">
+                    <div class="metric-circle">
+                        <div class="metric-inner">
+                            <div class="metric-number">70%</div>
+                            <div class="metric-unit">降低</div>
+                        </div>
+                    </div>
+                    <div class="metric-label">管理成本</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <h2 class="footer-title">开启AI驱动的企业智能化时代</h2>
+        <p class="footer-description">
+            只发通过人工智囊团与双重监控体系，让企业通信智能化、风险可控化、决策数据化。
+            每一次沟通都精准导向业务增长，每一个决策都基于量化分析，
+            助力企业在AI时代实现跨越式发展。
+        </p>
+        <button class="contact-cta">立即开启智能化转型</button>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Enhanced visual effects for problem sections
+        function createProblemVisuals() {
+            const problemVisuals = document.querySelectorAll('.problem-visual');
+            const solutionVisuals = document.querySelectorAll('.solution-visual-large');
+            
+            // Enhanced problem visuals
+            problemVisuals.forEach((visual, index) => {
+                // Create network nodes for connectivity visualization
+                for (let i = 0; i < 8; i++) {
+                    const node = document.createElement('div');
+                    node.className = 'network-node';
+                    node.style.cssText = `
+                        top: ${15 + Math.random() * 70}%;
+                        left: ${15 + Math.random() * 70}%;
+                        animation-delay: ${Math.random() * 3}s;
+                    `;
+                    visual.appendChild(node);
+                }
+
+                // Add data flow lines
+                for (let i = 0; i < 3; i++) {
+                    const flow = document.createElement('div');
+                    flow.className = 'data-flow';
+                    flow.style.cssText = `
+                        top: ${30 + i * 20}%;
+                        animation-delay: ${i * 0.7}s;
+                    `;
+                    visual.appendChild(flow);
+                }
+
+                // Add particle system
+                const particleSystem = document.createElement('div');
+                particleSystem.className = 'particle-system';
+                for (let i = 0; i < 20; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle-dot';
+                    particle.style.cssText = `
+                        left: ${Math.random() * 100}%;
+                        animation-delay: ${Math.random() * 8}s;
+                        animation-duration: ${6 + Math.random() * 4}s;
+                    `;
+                    particleSystem.appendChild(particle);
+                }
+                visual.appendChild(particleSystem);
+            });
+
+            // Enhanced solution visuals
+            solutionVisuals.forEach((visual, index) => {
+                // Create AI processing indicators
+                for (let i = 0; i < 6; i++) {
+                    const indicator = document.createElement('div');
+                    indicator.style.cssText = `
+                        position: absolute;
+                        width: 12px;
+                        height: 12px;
+                        background: linear-gradient(45deg, #78dbff, #7877c6);
+                        border-radius: 50%;
+                        top: ${20 + i * 12}%;
+                        left: ${80 + Math.sin(i) * 15}%;
+                        animation: aiThinking ${2 + Math.random()}s ease-in-out infinite;
+                        animation-delay: ${i * 0.3}s;
+                    `;
+                    visual.appendChild(indicator);
+                }
+
+                // Add success metrics visualization
+                const metricsBar = document.createElement('div');
+                metricsBar.style.cssText = `
+                    position: absolute;
+                    bottom: 30px;
+                    left: 30px;
+                    width: 200px;
+                    height: 20px;
+                    background: rgba(120, 219, 255, 0.2);
+                    border-radius: 10px;
+                    overflow: hidden;
+                `;
+                
+                const progress = document.createElement('div');
+                progress.style.cssText = `
+                    height: 100%;
+                    background: linear-gradient(90deg, #78dbff, #7877c6);
+                    border-radius: 10px;
+                    animation: progressGrow 4s ease-out infinite;
+                `;
+                metricsBar.appendChild(progress);
+                visual.appendChild(metricsBar);
+            });
+        }
+
+        // Add CSS for new animations
+        const additionalStyles = `
+            @keyframes aiThinking {
+                0%, 100% { 
+                    opacity: 0.3;
+                    transform: scale(0.8);
+                }
+                50% { 
+                    opacity: 1;
+                    transform: scale(1.4);
+                    box-shadow: 0 0 15px rgba(120, 219, 255, 0.6);
+                }
+            }
+
+            @keyframes progressGrow {
+                0% { width: 0%; }
+                70% { width: 85%; }
+                100% { width: 85%; }
+            }
+        `;
+        
+        const styleSheet = document.createElement('style');
+        styleSheet.textContent = additionalStyles;
+        document.head.appendChild(styleSheet);
+
+        // AI Nodes interaction
+        function enhanceConsortiumNodes() {
+            const nodes = document.querySelectorAll('.discipline-node');
+            nodes.forEach((node, index) => {
+                node.style.animationDelay = `${index * 0.2}s`;
+                
+                node.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.2) rotate(5deg)';
+                    this.style.zIndex = '10';
+                });
+                
+                node.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1) rotate(0deg)';
+                    this.style.zIndex = '1';
+                });
+            });
+        }
+
+        // Metric counter animation
+        function animateMetrics() {
+            const metrics = document.querySelectorAll('.metric-number');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const metric = entry.target;
+                        const target = metric.textContent;
+                        const isPercentage = target.includes('%');
+                        const isMultiplier = target.includes('X');
+                        const numericValue = parseInt(target.replace(/[^\d]/g, ''));
+                        
+                        let current = 0;
+                        const increment = numericValue / 50;
+                        
+                        const animate = () => {
+                            if (current < numericValue) {
+                                current += increment;
+                                if (isPercentage) {
+                                    metric.textContent = Math.ceil(current) + '%';
+                                } else if (isMultiplier) {
+                                    metric.textContent = Math.ceil(current) + 'X';
+                                } else {
+                                    metric.textContent = Math.ceil(current);
+                                }
+                                requestAnimationFrame(animate);
+                            } else {
+                                metric.textContent = target;
+                            }
+                        };
+                        animate();
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            metrics.forEach(metric => observer.observe(metric));
+        }
+
+        // Enhanced scroll effects
+        function addScrollEffects() {
+            let lastScrollTop = 0;
+            const header = document.querySelector('.header');
+            
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                // Header background opacity based on scroll
+                const opacity = Math.min(scrollTop / 500, 0.9);
+                header.style.background = `rgba(0, 0, 0, ${opacity})`;
+                
+                // Parallax effect for background
+                const gridBg = document.querySelector('.grid-bg');
+                gridBg.style.transform = `translateY(${scrollTop * 0.1}px)`;
+                
+                lastScrollTop = scrollTop;
+            });
+        }
+
+        // Advanced interactive features
+        function createInteractiveEffects() {
+            // Add hover effects to problem items
+            document.querySelectorAll('.problem-item').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    const visual = this.querySelector('.problem-visual');
+                    visual.style.transform = 'scale(1.05)';
+                    visual.style.filter = 'brightness(1.2) saturate(1.3)';
+                });
+                
+                item.addEventListener('mouseleave', function() {
+                    const visual = this.querySelector('.problem-visual');
+                    visual.style.transform = 'scale(1)';
+                    visual.style.filter = 'brightness(1) saturate(1)';
+                });
+            });
+
+            // Add click effects to solution details
+            document.querySelectorAll('.solution-detail').forEach(detail => {
+                detail.addEventListener('click', function() {
+                    const visual = this.querySelector('.solution-visual-large');
+                    visual.style.animation = 'none';
+                    setTimeout(() => {
+                        visual.style.animation = '';
+                    }, 100);
+                });
+            });
+        }
+
+        // Enhanced scroll-triggered animations
+        function createScrollTriggerEffects() {
+            const sections = document.querySelectorAll('section');
+            
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('section-active');
+                        
+                        // Trigger specific animations based on section
+                        if (entry.target.classList.contains('architecture-section')) {
+                            triggerArchitectureAnimation();
+                        } else if (entry.target.classList.contains('consortium-section')) {
+                            triggerConsortiumAnimation();
+                        } else if (entry.target.classList.contains('results-section')) {
+                            triggerResultsAnimation();
+                        }
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            sections.forEach(section => sectionObserver.observe(section));
+        }
+
+        function triggerArchitectureAnimation() {
+            const branches = document.querySelectorAll('.branch-item');
+            branches.forEach((branch, index) => {
+                setTimeout(() => {
+                    branch.style.transform = 'scale(1.1)';
+                    branch.style.filter = 'brightness(1.2)';
+                    setTimeout(() => {
+                        branch.style.transform = 'scale(1)';
+                        branch.style.filter = 'brightness(1)';
+                    }, 500);
+                }, index * 200);
+            });
+        }
+
+        function triggerConsortiumAnimation() {
+            const nodes = document.querySelectorAll('.discipline-node');
+            nodes.forEach((node, index) => {
+                setTimeout(() => {
+                    node.style.animation = 'nodeGlow 1s ease-in-out';
+                }, index * 100);
+            });
+        }
+
+        function triggerResultsAnimation() {
+            const circles = document.querySelectorAll('.metric-circle');
+            circles.forEach((circle, index) => {
+                setTimeout(() => {
+                    circle.style.animation = 'rotate360 2s linear, metricHighlight 2s ease-in-out';
+                }, index * 300);
+            });
+        }
+
+        // Add mouse tracking effects
+        function addMouseTrackingEffects() {
+            let mouseX = 0, mouseY = 0;
+            
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                
+                // Update cursor position for following elements
+                updateCursorFollowers(mouseX, mouseY);
+            });
+        }
+
+        function updateCursorFollowers(x, y) {
+            const followers = document.querySelectorAll('.cursor-follower');
+            followers.forEach((follower, index) => {
+                const delay = (index + 1) * 0.1;
+                setTimeout(() => {
+                    follower.style.left = x + 'px';
+                    follower.style.top = y + 'px';
+                }, delay * 1000);
+            });
+        }
+
+        // Add additional visual enhancements
+        const advancedStyles = `
+            .section-active {
+                animation: sectionGlow 1s ease-out;
+            }
+
+            @keyframes sectionGlow {
+                0% { filter: brightness(1); }
+                50% { filter: brightness(1.1); }
+                100% { filter: brightness(1); }
+            }
+
+            @keyframes metricHighlight {
+                0%, 100% { box-shadow: 0 0 20px rgba(120, 119, 198, 0.3); }
+                50% { box-shadow: 0 0 60px rgba(255, 119, 198, 0.8); }
+            }
+
+            .problem-visual {
+                transition: all 0.4s ease;
+            }
+
+            .solution-visual-large {
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+
+            .cursor-follower {
+                position: fixed;
+                width: 10px;
+                height: 10px;
+                background: rgba(120, 219, 255, 0.6);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9999;
+                transition: all 0.1s ease;
+            }
+        `;
+
+        // Apply advanced styles
+        const advancedStyleSheet = document.createElement('style');
+        advancedStyleSheet.textContent = advancedStyles;
+        document.head.appendChild(advancedStyleSheet);
+
+        // Initialize all enhancements
+        document.addEventListener('DOMContentLoaded', () => {
+            // Observe elements for scroll animations
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+            
+            createProblemVisuals();
+            enhanceConsortiumNodes();
+            animateMetrics();
+            addScrollEffects();
+            createInteractiveEffects();
+            createScrollTriggerEffects();
+            addMouseTrackingEffects();
+
+            // Create cursor followers
+            for (let i = 0; i < 5; i++) {
+                const follower = document.createElement('div');
+                follower.className = 'cursor-follower';
+                follower.style.animationDelay = `${i * 0.1}s`;
+                document.body.appendChild(follower);
+            }
+        });
+
+        // Add stagger animation delays
+        document.querySelectorAll('.problem-item').forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.2}s`;
+        });
+
+        document.querySelectorAll('.solution-detail').forEach((item, index) => {
+            item.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
